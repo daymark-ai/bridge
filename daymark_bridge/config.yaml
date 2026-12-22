@@ -1,0 +1,51 @@
+name: Daymark Bridge
+version: "0.2.0"
+slug: daymark_bridge
+image: ghcr.io/daymark-ai/bridge-addon
+description: Connect LAN cameras and NVRs to Daymark.
+arch: [amd64, aarch64]
+startup: application
+boot: auto
+init: false
+host_network: true
+homeassistant_api: true
+options:
+  bridge_name: Daymark Bridge
+  cloud_url: https://api.daymark.so
+  home_assistant_cameras: true
+  onvif_cameras: []
+  camera_entities: []
+  motion_poll_seconds: 10
+  matter_enabled: false
+schema:
+  bridge_name: str
+  cloud_url: url
+  home_assistant_cameras: bool
+  onvif_cameras:
+    - id: str
+      name: str
+      xaddr: url?
+      snapshot_url: url?
+      rtsp_url: password?
+      username: str?
+      password: password?
+  onvif_motion_poll_seconds: int(0,60)?
+  onvif_motion_threshold: float(0.01,0.5)?
+  camera_entities: [str]
+  motion_poll_seconds: int(0,300)
+  webhook_host: str?
+  protect_url: url?
+  protect_api_key: password?
+  protect_verify_tls: bool?
+  protect_webhook_token: password?
+  video_include_audio: bool?
+  frigate_url: url?
+  frigate_api_token: password?
+  frigate_mqtt_url: str?
+  frigate_mqtt_username: str?
+  frigate_mqtt_password: password?
+  mqtt_url: str?
+  mqtt_username: str?
+  mqtt_password: password?
+  matter_enabled: bool
+  matter_port: port?

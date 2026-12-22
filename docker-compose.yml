@@ -1,0 +1,28 @@
+services:
+  bridge:
+    image: ghcr.io/daymark-ai/bridge:latest
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,noexec,nosuid
+    environment:
+      - DAYMARK_CONFIG=/data/config.yaml
+      - DAYMARK_STATE_DIR=/data
+      - TZ
+      - DAYMARK_HOUSEHOLD_KEY_BASE64
+      - DAYMARK_MQTT_URL
+      - DAYMARK_MQTT_USERNAME
+      - DAYMARK_MQTT_PASSWORD
+      - DAYMARK_MQTT_DISCOVERY_PREFIX
+      - DAYMARK_FRIGATE_API_TOKEN
+      - DAYMARK_FRIGATE_MQTT_PASSWORD
+      - DAYMARK_KEYSTONE_API_TOKEN
+      - DAYMARK_KEYSTONE_WEBHOOK_TOKEN
+      - DAYMARK_PROTECT_API_KEY
+      - DAYMARK_PROTECT_WEBHOOK_TOKEN
+    volumes:
+      - bridge-data:/data
+volumes:
+  bridge-data:

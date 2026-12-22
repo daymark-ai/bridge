@@ -1,0 +1,222 @@
+# Remove retired BirdNET and sensors keys before startup. See the README for the list.
+bridgeName: Daymark Bridge
+# Settings > Privacy > Household diagnostics in the app controls private event details in Bridge logs.
+# Telemetry is off by default. Development diagnostics use environment variables
+# DAYMARK_TELEMETRY_ENVIRONMENT with DAYMARK_POSTHOG_TOKEN and/or DAYMARK_SENTRY_DSN. See the README.
+cloudUrl: https://cloud.example.invalid
+# Default `cloud_intelligence` runs in viewer-only mode on Free (direct live video + on-demand snapshots; no AI/alerts)
+# and unlocks Cloud AI/alerts automatically once subscribed. Set `app_pass_byo` + DAYMARK_HOUSEHOLD_KEY_BASE64
+# and restart to switch a paired Bridge to Daymark Private without re-pairing.
+privacyMode: cloud_intelligence # or app_pass_byo for Daymark Private
+stateDir: ./state
+status:
+  host: 127.0.0.1
+  port: 8090
+
+# Allow LAN NVRs to reach webhooks on a dedicated listener.
+# webhooks:
+#   host: 192.0.2.10
+#   port: 8091
+
+# Private visit matching uses keystone below.
+# Protect the state directory containing bridge.db.
+
+# frigate:
+#   baseUrl: http://192.0.2.30:5000
+#   rtspBaseUrl: rtsp://192.0.2.30:8554 # Optional go2rtc restream base URL
+#   mqttUrl: mqtt://192.0.2.31:1883
+#   topicPrefix: frigate
+#   subscribeReviews: false
+#   uploadClips: true
+#   # Use DAYMARK_FRIGATE_API_TOKEN or DAYMARK_FRIGATE_MQTT_PASSWORD if required.
+#   cameras:
+#     front_door: Front Door
+
+# Optional Daymark Private source (privacyMode: app_pass_byo). Daymark Cloud skips Keystone.
+# Enable both Keystone and Protect to share one camera entry and its live Protect frames.
+# Use the Protect native ID or a unique matching camera name.
+# keystone:
+#   baseUrl: http://192.0.2.40:8080 # Keystone dashboard API, optional
+#   pollIntervalSeconds: 15 # Recovery polling alongside /webhooks/keystone; 0 disables polling
+#   # For authenticated API access set DAYMARK_KEYSTONE_API_TOKEN.
+#   # Private uses recorded keyframes and thumbnails for historical events.
+#   webhookHeader: X-Daymark-Token
+#   # Use DAYMARK_KEYSTONE_WEBHOOK_TOKEN for shared header auth.
+#   cameras:
+#     front_camera_id: Front Door
+
+# protect:
+#   baseUrl: https://192.0.2.50
+#   verifyTls: true
+#   allowEnableStreams: true # Set false to prevent changes to recorder streams.
+#   webhookHeader: X-Daymark-Token
+#   # Set DAYMARK_PROTECT_API_KEY. Optional DAYMARK_PROTECT_WEBHOOK_TOKEN.
+
+# video:
+#   captureClips: true # Keep silent pre-roll in memory on warm streams for event clips
+#   includeAudio: false # Default for Bridge-captured clips before app Audio Settings are configured
+#   clipDurationSeconds: 7 # Tail after detections or warm-stream motion, up to 45 seconds per clip
+#   liveQuality: medium # low, medium, or high (single-camera viewers can choose Auto/High/Low in-app)
+#   clipQuality: medium # Warm pre-roll and event clips. Defaults to liveQuality (capped at medium when unset).
+#   maxConcurrentStreams: 24  # Direct viewers share a slot per camera and quality.
+#   gridQuality: low # Multi-camera grid. Separate from clip recording.
+# Compatible viewers try direct WebRTC (LAN, then WAN; Free/Cloud/Private) automatically. Warming shortens first-frame wait.
+#   warmMode: always # always, on_app_open, or on_demand
+#   warmMaxCameras: 100  # Automatic warming backs off under load. Set 0 to disable.
+#   maxLiveMinutes: 10  # DAYMARK_VIDEO_MAX_LIVE_MINUTES (1–30)
+#   ffmpegPath: ffmpeg
+
+# Choose voice & sound triggers to share in Settings → Smart home.
+# Home Assistant discovery (separate from Frigate's MQTT subscription).
+# mqtt:
+#   url: mqtt://192.0.2.31:1883
+#   discoveryPrefix: homeassistant
+#   topicPrefix: daymark
+#   # Supply credentials via DAYMARK_MQTT_USERNAME and DAYMARK_MQTT_PASSWORD.
+
+# matter:
+#   enabled: true
+#   port: 5540
+#   # Omit passcode and discriminator for generated pairing credentials.
+
+# Outbound HTTP notifications for voice & sound triggers with a webhook URL.
+# automationWebhooks:
+#   timeoutMs: 8000
+#   # authToken is optional and is shared by all configured webhook recipients.
+
+# Optional agent dispatch for verified voice commands (SSE stream, signed webhooks, allowlisted CLI hooks).
+# agentDispatch:
+#   streamEnabled: false # Serve GET /api/voice-commands/stream (loopback-only unless authToken is set)
+#   # authToken: set via DAYMARK_AGENT_AUTH_TOKEN for LAN subscribers and reply callbacks
+#   # webhookSecret: set via DAYMARK_AGENT_WEBHOOK_SECRET to sign webhooks with X-Daymark-Signature-256
+#   # publicBaseUrl: http://192.0.2.10:8090 # Optional replyUrl base override for LAN agents
+#   commands: []
+#     # - id: voice-agent
+#     #   executable: /usr/local/bin/my-agent
+#     #   args: ["--voice"]
+#     #   timeoutMs: 15000
+
+# Optional local MCP server for Daymark Private (app_pass_byo) or LAN AI agents.
+# Exposes POST /mcp on the status listener and `daymark-bridge mcp` over stdio.
+# mcp:
+#   enabled: false
+#   # authToken: set via DAYMARK_MCP_AUTH_TOKEN for LAN clients (loopback-only if omitted)
+#   preset: home_memory # status_only, home_memory, live_assistant, or custom
+#   includeAudio: false # Opt in to audio:read transcripts & sound observations
+#   # scopes: ["home:read", "visits:read", "media:read", "media:live"] # Used when preset: custom
+#   # allowedCameraIds: ["protect_v1_front_porch"] # Restrict MCP access to specific cameras
+#   # maxHistoryDays: 30 # Limit how far back MCP clients can query
+#   frameCacheMaxMb: 100 # Local plaintext keyframe LRU cache under <stateDir>/mcp-frames
+#   # timezone: America/Los_Angeles # Defaults to the Bridge host timezone
+
+# homeAssistant:
+#   baseUrl: http://192.0.2.60:8123
+#   # Set DAYMARK_HA_TOKEN to a long-lived access token.
+#   cameraEntities: [] # all cameras, or [camera.front_door]
+#   motionPollSeconds: 10 # 0 disables motion polling
+
+# onvif:
+#   motionPollSeconds: 4 # 0 disables pixel-diff detection
+#   motionThreshold: 0.06
+#   cameras:
+#     - id: front_door
+#       name: Front Door
+#       xaddr: http://192.0.2.70/onvif/device_service
+#       # snapshotUrl: http://192.0.2.70/snapshot.jpg
+#       # rtspUrl: rtsp://192.0.2.70/stream
+#       # username and password are optional.
+
+# Optional audio bus. Daymark Cloud uses household and camera consent from the app.
+# In Daymark Private, set enabled and explicitly opt in each camera using its Bridge camera ID.
+# Daymark Private supports byo_stt and bridge_local.
+# Audio snippets are never uploaded to Daymark in Daymark Private. In Cloud mode, snippet retention requires camera consent.
+# audio:
+#   enabled: false
+#   maxConcurrentTaps: 100  # Optional ceiling. The Bridge staggers starts automatically.
+#   ringBufferSeconds: 60
+#   retainAudioSnippets: false  # Never enables retention on its own.
+#   vad:
+#     engine: auto  # auto uses Silero when configured and available, otherwise RMS.
+#     # sileroModelPath: /models/silero_vad.onnx  # Optional onnxruntime-node must be installed.
+#     threshold: 0.5
+#     # minRms: 0.005  # Omit for adaptive Silero detection. A number sets a fixed floor, 0 disables it.
+#     rmsThreshold: 0.015
+#     minSpeechMs: 350
+#     silenceHangoverMs: 1500
+#     prePadMs: 400
+#     postPadMs: 400
+#     maxUtteranceMs: 30000  # Includes padding. A smaller ring can lower the effective cap.
+#   stt:
+#     provider: cloud_whisper  # Daymark Private uses a locally configured provider instead.
+#     # language: en
+#     maxConcurrency: 2
+#     # byoUrl: http://whisper:8000/v1/audio/transcriptions
+#     # byoApiKey: set via DAYMARK_AUDIO_BYO_API_KEY if needed
+#     byoModel: whisper-1
+#     # localModelDir: /models/moonshine  # Optional sherpa-onnx-node must be installed.
+#     localModelType: moonshine  # Or whisper.
+#   cameras:
+#     protect_v1_your_bridge_camera_id:
+#       enabled: false
+#       transcriptionEnabled: false
+#       retainAudioSnippets: false
+#       motionGated: false
+#       soundDetectionEnabled: false
+#   # Optional sound classifier. Install onnxruntime-node separately.
+#   yamnet:
+#     modelPath: /models/yamnet.onnx
+#     # labelsPath: /models/yamnet_class_map.csv  # Optional AudioSet CSV override.
+#     threshold: 0.35
+#     minConsecutiveFrames: 2
+#     # Sustained alarms (smoke/fire in standard AudioSet; CO/burglar in custom class maps).
+#     alarmThreshold: 0.55
+#     alarmMinConsecutiveFrames: 5
+#     hangoverMs: 1500
+#     prePadMs: 400
+#     postPadMs: 600
+#     maxSnippetMs: 30000
+#   # Daymark Private reads automations from this file. Daymark Cloud syncs them from the app.
+#   automations:
+#     - id: front-door-signature
+#       label: Signature requested
+#       triggerKind: keyword  # keyword or sound
+#       phrases: ["signature"]
+#       cameraIds: ["protect_v1_your_bridge_camera_id"]
+#       cooldownSeconds: 60
+#       enabled: false
+#       promoteToVisit: false
+#       mqttEnabled: false
+#       matterEnabled: false
+#       # Speaker/face restrictions require Daymark Cloud (cloud_intelligence) and are configured in the app.
+#       # commandMode: false # Extract command after wake phrase or wait 6s if speaker pauses
+#       # includeKeyframe: false
+#       # includeHomeState: false
+#       # dispatchTarget: default # default, webhook, agent_stream, or cli
+#       # cliCommandId: voice-agent # Required when dispatchTarget is cli
+#       # webhookUrl: http://192.0.2.10/audio-trigger
+
+# Local recognition and appearance matching require a standalone or Docker Bridge.
+# Embeddings are stored locally in SQLite at <stateDir>/entities/entities.db.
+# `threshold` matches enrolled people; `clusterThreshold` (default 0.32 face, 0.45 voice)
+# matches unlabeled samples against the group centroid. Voice clips with 0.5 to
+# under 1.5 s of speech can join a group only if they meet both thresholds.
+# They cannot start a group or change its centroid.
+# entities:
+#   maxStorageMb: 64
+# Protect Alarm Manager accepts face_known and face_of_interest with a name in value,
+# or face_unknown without a name. Native face scans require entities.face.
+#   appearance:  # on by default when YOLOX + OSNet models exist in the models dir; expires after 6h or local midnight
+#     enabled: true
+#     modelPath: /models/osnet_ain_x1_0_msmt17.onnx  # optional if placed next to other entity models or under <stateDir>/models
+#     threshold: 0.68
+#   person:  # raw COCO YOLOX for face scans and same-day appearance matching (auto-discovered if next to entity models)
+#     modelPath: /models/yolox_s.onnx
+#   face:
+#     detectorPath: /models/scrfd_10g_bnkps.onnx
+#     modelPath: /models/auraface_glintr100.onnx
+#     threshold: 0.38
+#     # clusterThreshold: 0.32
+#   voice:
+#     modelPath: /models/wespeaker_en_voxceleb_CAM++_LM.onnx
+#     threshold: 0.50
+#     # clusterThreshold: 0.45
