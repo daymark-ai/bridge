@@ -1,0 +1,28 @@
+Daymark Bridge — Third-Party Open Source Notices
+
+Daymark Bridge uses the following open-source third-party npm runtime packages
+(installed alongside the distributed bundle under their respective licenses):
+
+- @cfworker/json-schema — MIT License
+- @matter/main — Apache License 2.0
+- @modelcontextprotocol/sdk — MIT License
+- mqtt — MIT License
+- qrcode — MIT License
+- sax — Blue Oak Model License 1.0.0
+- sharp — Apache License 2.0
+- undici — MIT License
+- werift — MIT License
+- ws — MIT License
+- yaml — ISC License
+- zod — MIT License
+
+Optional local ML runtimes (not bundled; user-installed if enabled):
+- onnxruntime-node — MIT License
+- sherpa-onnx-node — Apache License 2.0
+
+Official Container Images (Docker / GHCR / Home Assistant Add-on):
+Official Daymark Bridge container images are based on Debian (`node:22-bookworm-slim`)
+and install Debian's `ffmpeg` package (licensed under the GNU GPL / GNU LGPL,
+along with its Debian system library dependencies). Complete corresponding
+source code for Debian packages is available from Debian upstream mirrors or
+via `apt-get source ffmpeg` on Debian Bookworm.

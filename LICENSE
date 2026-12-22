@@ -1,0 +1,34 @@
+Daymark Bridge License (Proprietary)
+
+Copyright (c) 2026 Daymark / Colin Armstrong. All rights reserved.
+
+1. License Grant.
+Subject to your compliance with this license, Daymark grants you a limited,
+revocable, non-exclusive, non-transferable, non-sublicensable license to
+download, install, and run the distributed Daymark Bridge binaries and
+container images solely for your personal or household use in connection with
+Daymark.
+
+2. Restrictions.
+Except to the extent expressly permitted by applicable law notwithstanding
+this limitation, you may not:
+- copy, modify, adapt, translate, or create derivative works of the software;
+- decompile, disassemble, reverse-engineer, or otherwise attempt to derive
+  source code or underlying algorithms from the software;
+- redistribute, publish, sell, lease, lend, rent, host for third parties, or
+  sublicense the software; or
+- use the software, or any embedded prompts, schemas, or models, to build,
+  train, or operate a competing product or service.
+
+3. Third-Party Components.
+Daymark Bridge includes or depends on third-party open-source software
+governed by their respective licenses. See THIRD_PARTY_NOTICES.txt for details.
+
+4. Disclaimer of Warranty and Limitation of Liability.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
