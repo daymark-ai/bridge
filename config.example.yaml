@@ -47,9 +47,10 @@ status:
 
 # protect:
 #   baseUrl: https://192.0.2.50
-#   verifyTls: true
+#   verifyTls: false # Set true if your UniFi console uses a trusted certificate.
+#   subscribeEvents: true # Streams real-time events over the official Protect API (no Alarm Manager webhook required).
 #   allowEnableStreams: true # Set false to prevent changes to recorder streams.
-#   webhookHeader: X-Daymark-Token
+#   webhookHeader: X-Daymark-Token # Optional: only needed if also sending Alarm Manager webhooks (e.g. Known Faces).
 #   # Set DAYMARK_PROTECT_API_KEY. Optional DAYMARK_PROTECT_WEBHOOK_TOKEN.
 
 # video:

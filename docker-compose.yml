@@ -10,6 +10,7 @@ services:
     environment:
       - DAYMARK_CONFIG=/data/config.yaml
       - DAYMARK_STATE_DIR=/data
+      - DAYMARK_STATUS_HOST=0.0.0.0
       - TZ
       - DAYMARK_HOUSEHOLD_KEY_BASE64
       - DAYMARK_MQTT_URL

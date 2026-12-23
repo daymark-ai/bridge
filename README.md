@@ -8,7 +8,18 @@ This repository hosts official prebuilt Daymark Bridge release artifacts, the Ho
 
 Run Daymark Bridge on a computer that stays on at home on the same local network as your cameras or NVR.
 
-### Docker Compose
+### Docker
+
+Quick one-liner on Linux:
+
+```sh
+docker run -d --name daymark-bridge --restart unless-stopped --network host \
+  --read-only --tmpfs /tmp:size=128m,noexec,nosuid \
+  -e DAYMARK_CONFIG=/data/config.yaml -e DAYMARK_STATE_DIR=/data -e DAYMARK_STATUS_HOST=0.0.0.0 \
+  -v bridge-data:/data ghcr.io/daymark-ai/bridge:latest
+```
+
+Or with Docker Compose:
 
 ```yaml
 services:
@@ -24,14 +35,26 @@ services:
     environment:
       DAYMARK_CONFIG: /data/config.yaml
       DAYMARK_STATE_DIR: /data
+      DAYMARK_STATUS_HOST: 0.0.0.0
 
 volumes:
   bridge-data:
 ```
 
-Start the container with `docker compose up -d`. The official image includes FFmpeg for HD live video and short event clips and initializes `/data/config.yaml` automatically on first start.
+Start the container with `docker compose up -d` and run `docker logs daymark-bridge` to get your one-time setup link (or open `http://127.0.0.1:8090` on the same machine). The official image includes FFmpeg and initializes `/data/config.yaml` automatically on first start.
 
-### macOS (Homebrew)
+### macOS App (.dmg)
+
+The easiest way to run Daymark Bridge on a Mac mini (or test quickly on a MacBook):
+
+- **Direct download:** [Download Daymark Bridge for macOS (Apple Silicon)](https://daymark.so/download/mac) (or grab the latest `.dmg` from [GitHub Releases](https://github.com/daymark-ai/bridge/releases/latest))
+- **Homebrew Cask:** `brew install --cask daymark-ai/tap/daymark-bridge`
+
+Drag **Daymark Bridge** to Applications and open it. It runs quietly in your menu bar, bundles Node.js and FFmpeg, prevents idle sleep, supports Launch at Login, and opens setup automatically—zero terminal commands required.
+
+### macOS CLI (Homebrew)
+
+For terminal/headless setups or running `daymark-bridge mcp` from Claude Desktop / Cursor:
 
 ```sh
 brew install daymark-ai/tap/daymark-bridge
@@ -59,8 +82,9 @@ On Linux or in a Proxmox LXC container with systemd, run as `root` to install an
 
 ## Next steps
 
-1. **Add your cameras:** Open [`http://127.0.0.1:8090/setup`](http://127.0.0.1:8090/setup) on the Bridge host (or tunnel over SSH with `ssh -L 8090:127.0.0.1:8090 user@<host>`), pick your camera source, test the connection, and save.
-2. **Pair your phone:** Open [`http://127.0.0.1:8090`](http://127.0.0.1:8090) and scan the pairing QR code in the Daymark app under **Settings → Cameras → Pair a Bridge**.
+1. **Open setup:** Visit [`http://127.0.0.1:8090`](http://127.0.0.1:8090) on the Bridge host, or open the one-time tokenized LAN URL (`http://<host-ip>:8090/?setupToken=...`) printed in your Bridge logs from any browser on your local network.
+2. **Pair your phone:** Scan the QR code in the Daymark app under **Settings → Cameras → Pair a Bridge**. Setup advances automatically once paired.
+3. **Connect your cameras:** Click **Scan network** (or pick UniFi Protect, Frigate, Home Assistant, or ONVIF / RTSP), test the connection, and click **Save & connect**. UniFi Protect streams live events automatically with just your console IP and API key—no Alarm Manager webhook or manual restart required.
 
 ## What leaves your network
 

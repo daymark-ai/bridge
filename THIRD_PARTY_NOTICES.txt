@@ -26,3 +26,10 @@ and install Debian's `ffmpeg` package (licensed under the GNU GPL / GNU LGPL,
 along with its Debian system library dependencies). Complete corresponding
 source code for Debian packages is available from Debian upstream mirrors or
 via `apt-get source ffmpeg` on Debian Bookworm.
+
+Official macOS Installer (.dmg):
+The official macOS menu bar app (`Daymark Bridge.app`) bundles:
+- Node.js (MIT License) — https://nodejs.org/
+- Static FFmpeg from `ffmpeg-static` (GNU GPL v3 / LGPL) — complete corresponding
+  source code and build scripts are available at https://github.com/eugeneware/ffmpeg-static
+  and https://ffmpeg.org/download.html.
