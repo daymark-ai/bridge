@@ -1,5 +1,9 @@
 {
-  "version": "0.3.0",
-  "tag": "bridge-v0.3.0",
-  "publishedAt": "2026-12-23T00:22:09.412Z"
+  "version": "0.3.1",
+  "tag": "bridge-v0.3.1",
+  "publishedAt": "2026-12-24T17:37:47.941Z",
+  "macDmgArm64": {
+    "filename": "Daymark-Bridge-0.3.1-arm64.dmg",
+    "sha256": "2a5041b5ed4fa0d38e8b41e97447a3b38b02fa84462921b686754ce6354f25c7"
+  }
 }

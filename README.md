@@ -88,7 +88,7 @@ On Linux or in a Proxmox LXC container with systemd, run as `root` to install an
 
 ## What leaves your network
 
-- **Telemetry is OFF by default.** The Bridge sends no PostHog or Sentry analytics unless you explicitly configure development telemetry credentials.
+- **Telemetry is OFF by default.** The Bridge sends no PostHog analytics unless you explicitly configure development telemetry credentials.
 - **Local biometrics stay on your LAN.** Face and voice embeddings are stored locally in SQLite (`entities/entities.db`) and are never uploaded.
 - **Audio is strictly opt-in per camera.** Microphones start off; transcription, saved audio snippets, and clip audio are each controlled separately per camera.
 - **Daymark Private encrypts end-to-end.** In Private mode (`privacyMode: app_pass_byo`), visits, thumbnails, and notifications are encrypted on the Bridge before leaving your network.

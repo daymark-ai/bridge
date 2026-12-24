@@ -2,7 +2,7 @@
 
 The app’s **Settings → Privacy → Household diagnostics → Include private details** switch can expose camera names, identities, captions and transcripts in add-on logs. It defaults to off. Review logs before sharing them.
 
-The add-on has no PostHog or Sentry credentials or telemetry enabled by default. Do not enter PostHog keys or Sentry DSNs in add-on options.
+The add-on has no PostHog credentials or telemetry enabled by default. Do not enter PostHog keys in add-on options.
 
 Install **Daymark Bridge** directly from the official Home Assistant add-on repository using prebuilt multi-architecture container images (`amd64` and `aarch64`) from `ghcr.io/daymark-ai/bridge-addon`:
 

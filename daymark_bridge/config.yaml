@@ -1,5 +1,5 @@
 name: Daymark Bridge
-version: "0.3.0"
+version: "0.3.1"
 slug: daymark_bridge
 image: ghcr.io/daymark-ai/bridge-addon
 description: Connect LAN cameras and NVRs to Daymark.

@@ -2,7 +2,7 @@
 bridgeName: Daymark Bridge
 # Settings > Privacy > Household diagnostics in the app controls private event details in Bridge logs.
 # Telemetry is off by default. Development diagnostics use environment variables
-# DAYMARK_TELEMETRY_ENVIRONMENT with DAYMARK_POSTHOG_TOKEN and/or DAYMARK_SENTRY_DSN. See the README.
+# DAYMARK_TELEMETRY_ENVIRONMENT with DAYMARK_POSTHOG_TOKEN. See the README.
 cloudUrl: https://cloud.example.invalid
 # Default `cloud_intelligence` runs in viewer-only mode on Free (direct live video + on-demand snapshots; no AI/alerts)
 # and unlocks Cloud AI/alerts automatically once subscribed. Set `app_pass_byo` + DAYMARK_HOUSEHOLD_KEY_BASE64
@@ -135,7 +135,6 @@ status:
 #   enabled: false
 #   maxConcurrentTaps: 100  # Optional ceiling. The Bridge staggers starts automatically.
 #   ringBufferSeconds: 60
-#   retainAudioSnippets: false  # Never enables retention on its own.
 #   vad:
 #     engine: auto  # auto uses Silero when configured and available, otherwise RMS.
 #     # sileroModelPath: /models/silero_vad.onnx  # Optional onnxruntime-node must be installed.
@@ -160,7 +159,6 @@ status:
 #     protect_v1_your_bridge_camera_id:
 #       enabled: false
 #       transcriptionEnabled: false
-#       retainAudioSnippets: false
 #       motionGated: false
 #       soundDetectionEnabled: false
 #   # Optional sound classifier. Install onnxruntime-node separately.
